@@ -1,0 +1,978 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>המסע אל הממלכה הפנימית שלי | חוברת עבודה רגשית לילדים</title>
+  <meta name="description" content="חוברת עבודה רגשית דיגיטלית לילדים בגילאי 3-11 לזיהוי רגשות, התמודדות עם פחדים וכעסים, חיזוק ביטחון עצמי וגילוי הכוחות שבפנים. שתי חוברות להדפסה ללא הגבלה ב-29 ש״ח בלבד." />
+  <style>
+    :root {
+      --sky: #e9f8ff;
+      --sky-strong: #c9eefc;
+      --paper: #ffffff;
+      --ink: #17323d;
+      --muted: #5d727b;
+      --cyan: #39aee2;
+      --cyan-dark: #167ca8;
+      --pink: #ec1684;
+      --pink-dark: #c80d6c;
+      --green: #67c821;
+      --green-dark: #3f8f13;
+      --cream: #fffaf2;
+      --line: #d7edf5;
+      --shadow: 0 18px 50px rgba(23, 50, 61, .13);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans Hebrew", "Rubik", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(215, 237, 245, .95);
+    }
+    .topbar .wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0;
+      color: var(--cyan-dark);
+    }
+    .brand img { width: 64px; height: 64px; object-fit: contain; border-radius: 6px; background: #fff; }
+    .nav { display: flex; align-items: center; gap: 18px; font-size: 15px; color: var(--muted); }
+    .nav a { text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      background: var(--pink);
+      color: #fff;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(236, 22, 132, .22);
+      border: 0;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--pink-dark); box-shadow: 0 14px 30px rgba(236, 22, 132, .28); }
+    .btn.secondary { background: #fff; color: var(--cyan-dark); border: 1px solid var(--line); box-shadow: none; }
+    .hero {
+      padding: 58px 0 52px;
+      background: linear-gradient(180deg, #f6fcff 0%, var(--sky) 100%);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.78);
+      border-radius: 999px;
+      color: var(--cyan-dark);
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { line-height: 1.18; margin: 0; letter-spacing: 0; }
+    h1 { font-size: clamp(34px, 4.8vw, 58px); max-width: 760px; }
+    .hero p.lead { font-size: 21px; color: #405660; margin: 22px 0 26px; max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .micro { color: var(--muted); font-size: 15px; margin: 0; }
+    .quick-proof { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .quick-proof span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: #31535f;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .product-preview {
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      animation: floatPreview 7s ease-in-out infinite;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    .preview-main,
+    .preview-thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid #e6f2f6;
+      cursor: zoom-in;
+      transform: translateZ(0);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .preview-main {
+      min-height: 520px;
+      max-width: 430px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .preview-main img,
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .35s ease, filter .35s ease;
+    }
+    .preview-main img { object-fit: contain; background: var(--sky); padding: 8px; }
+    .preview-thumb { min-height: 174px; }
+    .preview-main:hover,
+    .preview-thumb:hover {
+      z-index: 3;
+      border-color: rgba(236, 22, 132, .35);
+      box-shadow: 0 18px 42px rgba(23, 50, 61, .18);
+      transform: translateY(-4px) scale(1.045);
+    }
+    .preview-main:hover img,
+    .preview-thumb:hover img { transform: scale(1.08); filter: saturate(1.04); }
+    .preview-label {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+      color: var(--cyan-dark);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(23, 50, 61, .12);
+    }
+    .real-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      background: #f8fdff;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .badge {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .badge strong { display: block; color: var(--ink); font-size: 17px; }
+    section { padding: 72px 0; }
+    .section-title { max-width: 780px; margin-bottom: 28px; }
+    .section-title h2 { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 12px; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 19px; }
+    .pain { background: #fff; }
+    .question-grid, .feature-grid, .audience-grid, .faq-grid, .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .tile, .feature, .faq-item, .testimonial-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .tile { font-weight: 900; font-size: 18px; min-height: 112px; display: flex; align-items: center; }
+    .tile:nth-child(1), .tile:nth-child(4) { border-top: 4px solid var(--pink); }
+    .tile:nth-child(2), .tile:nth-child(5) { border-top: 4px solid var(--cyan); }
+    .tile:nth-child(3), .tile:nth-child(6) { border-top: 4px solid var(--green); }
+    .soft-note {
+      margin-top: 22px;
+      padding: 24px;
+      border-right: 5px solid var(--cyan);
+      background: #f2fbff;
+      border-radius: var(--radius);
+      font-size: 20px;
+      color: #344a54;
+    }
+    .solution { background: var(--cream); }
+    .journey {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .journey-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 12px 34px rgba(23, 50, 61, .08);
+    }
+    .steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+    .step {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: #f2fbff;
+      color: var(--cyan-dark);
+      font-weight: 900;
+      border: 1px solid var(--line);
+    }
+    .samples { background: #fff; }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 210px));
+      justify-content: center;
+      gap: 18px;
+      overflow: visible;
+    }
+    .sample-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(23, 50, 61, .07);
+      cursor: zoom-in;
+      transform-origin: center;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .sample-card:hover {
+      z-index: 4;
+      border-color: rgba(236, 22, 132, .38);
+      box-shadow: 0 22px 54px rgba(23, 50, 61, .19);
+      transform: translateY(-8px) scale(1.12);
+    }
+    .sample-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform .35s ease;
+    }
+    .sample-card:hover img { transform: scale(1.06); }
+    .sample-card strong { display: block; padding: 12px 14px 2px; }
+    .sample-card p { margin: 0; padding: 0 14px 14px; color: var(--muted); font-size: 14px; }
+    .feature-grid { grid-template-columns: repeat(4, 1fr); }
+    .feature strong { display: block; font-size: 18px; margin-bottom: 7px; }
+    .feature p, .faq-item p { margin: 0; color: var(--muted); }
+    .audience { background: #fff; }
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .audience-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf9;
+    }
+    .check {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .value-band {
+      background: #17323d;
+      color: #fff;
+      padding: 58px 0;
+    }
+    .value-band .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .value-band p { color: rgba(255,255,255,.84); font-size: 19px; margin: 16px 0 0; }
+    .price-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--pink);
+      animation: softPulse 5.5s ease-in-out infinite;
+    }
+    .price { font-size: 64px; line-height: 1; font-weight: 900; color: var(--pink); margin: 10px 0; }
+    .price small { font-size: 22px; color: var(--muted); }
+    .price-card ul { margin: 18px 0 24px; padding: 0 22px 0 0; color: #40515a; }
+    .trust { background: var(--cream); }
+    .trust-box {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 26px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+    .logo-panel {
+      min-height: 380px;
+      border-radius: var(--radius);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(23, 50, 61, .10);
+    }
+    .logo-panel img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      object-position: center 34%;
+      border-radius: 6px;
+    }
+    .trust-kicker {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #f2fbff;
+      border: 1px solid var(--line);
+      color: var(--cyan-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .trust-box h2 { font-size: clamp(28px, 3.2vw, 42px); margin-bottom: 14px; }
+    .trust-box p { color: #405660; font-size: 18px; margin: 0 0 14px; }
+    .trust-highlight {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border-right: 5px solid var(--pink);
+      background: #fff6fb;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .testimonials {
+      background: #fff;
+    }
+    .testimonial-card {
+      position: relative;
+      min-height: 230px;
+      border: 0;
+      border-radius: 18px 18px 4px 18px;
+      background: #dcf8c6;
+      box-shadow: 0 10px 30px rgba(23, 50, 61, .10);
+      padding: 18px 18px 14px;
+    }
+    .testimonial-card::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-right: 14px solid #dcf8c6;
+    }
+    .testimonial-card p {
+      position: relative;
+      margin: 0 0 12px;
+      color: #1f3328;
+      font-size: 17px;
+    }
+    .testimonial-card strong {
+      display: block;
+      color: #245b42;
+      font-size: 16px;
+    }
+    .testimonial-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: #245b42;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .testimonial-time {
+      color: rgba(31, 51, 40, .58);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .testimonial-section-inner {
+      padding: 22px;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 18px 18px, rgba(57, 174, 226, .10) 0 2px, transparent 3px),
+        #f4fbf7;
+      background-size: 34px 34px;
+      border: 1px solid #d8efe4;
+    }
+    .legal {
+      background: var(--cream);
+      padding-top: 46px;
+    }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .legal-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(23, 50, 61, .06);
+    }
+    .legal-card h2 { font-size: 26px; margin-bottom: 10px; }
+    .legal-card p, .legal-card li { color: var(--muted); margin-top: 0; }
+    .legal-card ul { margin: 12px 0 0; padding: 0 22px 0 0; }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .footer-links a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .accessibility-widget {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: grid;
+      gap: 10px;
+      justify-items: start;
+    }
+    .accessibility-toggle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--cyan-dark);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(23, 50, 61, .25);
+    }
+    .accessibility-panel {
+      width: min(280px, calc(100vw - 36px));
+      display: none;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .accessibility-panel.is-open { display: block; }
+    .accessibility-panel h2 { font-size: 18px; margin: 0 0 10px; }
+    .accessibility-panel button {
+      width: 100%;
+      min-height: 40px;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f8fdff;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    body.access-font-lg { font-size: 18px; }
+    body.access-font-xl { font-size: 20px; }
+    body.access-contrast {
+      --sky: #ffffff;
+      --cream: #ffffff;
+      --paper: #ffffff;
+      --ink: #000000;
+      --muted: #101010;
+      --line: #000000;
+      background: #fff;
+    }
+    body.access-contrast .btn,
+    body.access-contrast .accessibility-toggle {
+      background: #000;
+      color: #fff;
+      box-shadow: none;
+    }
+    body.access-links a { text-decoration: underline !important; text-underline-offset: 4px; }
+    .faq { background: #fff; }
+    .faq-grid { grid-template-columns: repeat(2, 1fr); }
+    .faq-item h3 { font-size: 20px; margin-bottom: 8px; }
+    .closing {
+      background: linear-gradient(180deg, #f6fcff 0%, var(--sky) 100%);
+      text-align: center;
+    }
+    .closing blockquote {
+      margin: 0 auto 26px;
+      max-width: 820px;
+      font-size: clamp(25px, 3vw, 40px);
+      line-height: 1.35;
+      font-weight: 900;
+    }
+    footer { padding: 28px 0; background: #17323d; color: rgba(255,255,255,.74); text-align: center; font-size: 14px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tile,
+    .feature,
+    .audience-card,
+    .faq-item,
+    .testimonial-card,
+    .step {
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .tile:hover,
+    .feature:hover,
+    .audience-card:hover,
+    .faq-item:hover,
+    .testimonial-card:hover,
+    .step:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(23, 50, 61, .10);
+      border-color: rgba(57, 174, 226, .35);
+    }
+
+    @keyframes floatPreview {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: var(--shadow); }
+      50% { box-shadow: 0 22px 58px rgba(236, 22, 132, .18); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .journey, .value-band .wrap, .trust-box { grid-template-columns: 1fr; }
+      .sample-grid { grid-template-columns: repeat(2, minmax(0, 220px)); }
+      .legal-grid { grid-template-columns: 1fr; }
+      .preview-main { min-height: 340px; }
+    }
+    @media (max-width: 900px) {
+      .nav a:not(.btn) { display: none; }
+      .question-grid, .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .badges { grid-template-columns: 1fr; }
+      section { padding: 54px 0; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 24px, 1120px); }
+      .topbar .wrap { min-height: 66px; }
+      .brand img { width: 48px; height: 48px; }
+      .brand span { max-width: 150px; line-height: 1.25; font-size: 14px; }
+      .topbar .btn { min-height: 42px; padding: 9px 12px; font-size: 14px; }
+      .hero { padding: 38px 0 36px; }
+      h1 { font-size: 34px; }
+      .hero p.lead { font-size: 18px; }
+      .hero-actions, .hero-actions .btn { width: 100%; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .preview-main { min-height: auto; aspect-ratio: 3 / 4; }
+      .preview-thumb { min-height: 140px; }
+      .question-grid, .feature-grid, .audience-grid, .faq-grid, .testimonial-grid, .steps { grid-template-columns: 1fr; }
+      .sample-grid { grid-template-columns: minmax(0, 230px); }
+      .sample-card:hover,
+      .preview-main:hover,
+      .preview-thumb:hover { transform: translateY(-4px) scale(1.04); }
+      .tile { min-height: auto; }
+      .price { font-size: 52px; }
+      .closing blockquote { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand"><img src="adi-center-logo.jpeg" alt="לוגו מרכז עדי" /><span>המסע אל הממלכה הפנימית שלי</span></div>
+      <nav class="nav" aria-label="ניווט ראשי">
+        <a href="#samples">הצצה לחוברת</a>
+        <a href="#inside">מה בפנים</a>
+        <a href="#fit">למי זה מתאים</a>
+        <a href="#faq">שאלות</a>
+        <a class="btn" href="https://pay.grow.link/OTExNTU~20279424514083fa270c19a587a636e4-MzY1Mzc5OQ">לקבלת החוברת</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">חוברת עבודה רגשית דיגיטלית לילדים בגילאי 3-11</div>
+          <h1>לעזור לילד שלך להבין מה הוא מרגיש, דרך חוברת שילדים באמת מתחברים אליה</h1>
+          <p class="lead">"המסע אל הממלכה הפנימית שלי" מובילה ילדים צעד אחר צעד לזיהוי רגשות, התמודדות עם פחדים וכעסים, חיזוק ביטחון עצמי וגילוי הכוחות שבתוכם.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://pay.grow.link/OTExNTU~20279424514083fa270c19a587a636e4-MzY1Mzc5OQ">אני רוצה את החוברת ב-29 ש״ח</a>
+            <a class="btn secondary" href="#samples">לראות דוגמאות מהחוברת</a>
+          </div>
+          <p class="micro">קובץ דיגיטלי להדפסה עצמית, כולל שתי חוברות: גרסה לבנים וגרסה לבנות.</p>
+          <div class="quick-proof" aria-label="יתרונות מרכזיים">
+            <span>תמונות אמיתיות מתוך החוברת</span>
+            <span>לשימוש בבית, בכיתה או בקליניקה</span>
+            <span>הדפסה ללא הגבלה</span>
+          </div>
+        </div>
+        <div class="product-preview" aria-label="שער החוברת הדיגיטלית">
+          <div class="preview-grid">
+            <div class="preview-main">
+              <img src="workbook-cover.jpeg" alt="שער החוברת המסע אל הממלכה הפנימית שלי" />
+              <span class="preview-label">שער החוברת</span>
+            </div>
+          </div>
+          <div class="real-note">שער אמיתי של החוברת. דוגמאות מהעמודים מחכות בהמשך הדף.</div>
+          <div class="badges">
+            <div class="badge"><strong>29 ש״ח</strong>מחיר השקה נגיש</div>
+            <div class="badge"><strong>2 גרסאות</strong>לבנים ולבנות</div>
+            <div class="badge"><strong>ללא הגבלה</strong>הדפסה חוזרת</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pain" id="pain">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>הילד שלך מנסה להגיד משהו, אבל לא תמיד יש לו מילים</h2>
+          <p>לפעמים ההתנהגות היא רק הדרך שבה הרגש מבקש לצאת.</p>
+        </div>
+        <div class="question-grid">
+          <div class="tile">מתעצבן מהר או מתפרץ?</div>
+          <div class="tile">נבהל משינויים או מפחד לנסות?</div>
+          <div class="tile">מתקשה להסביר מה הוא מרגיש?</div>
+          <div class="tile">אומר "אני לא מצליח" או "אני לא יכול"?</div>
+          <div class="tile">נעלב, נסגר או נמנע?</div>
+          <div class="tile">צריך רגע בטוח כדי להיפתח?</div>
+        </div>
+        <div class="soft-note">ילדים לא תמיד יודעים לתרגם תחושה למילים. לפעמים הם צריכים דף נכון, שאלה טובה ורגע של חיבור כדי להתחיל להבין את העולם הפנימי שלהם.</div>
+      </div>
+    </section>
+
+    <section class="solution">
+      <div class="wrap journey">
+        <div class="journey-box">
+          <div class="section-title">
+            <h2>הפתרון: מסע רגשי פשוט, מצויר וחווייתי</h2>
+            <p>חוברת שמאפשרת לילד לעבוד דרך ציור, בחירה, כתיבה, שיחה ותרגילים קצרים שמתאימים לבית, לכיתה או לקליניקה.</p>
+          </div>
+          <a class="btn" href="https://pay.grow.link/OTExNTU~20279424514083fa270c19a587a636e4-MzY1Mzc5OQ">כן, אני רוצה להתחיל את המסע הרגשי</a>
+        </div>
+        <div class="journey-box">
+          <h3>תחנות במסע הפנימי</h3>
+          <div class="steps">
+            <div class="step">זיהוי רגשות</div>
+            <div class="step">מד רגשות</div>
+            <div class="step">הר הגעש של הכעס</div>
+            <div class="step">תיק הישרדות רגשי</div>
+            <div class="step">נשימות והרגעה</div>
+            <div class="step">משפטי כוח</div>
+            <div class="step">תיבת אוצר אישית</div>
+            <div class="step">משימות גבורה</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="samples" id="samples">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>הצצה אמיתית למה שהילד פוגש בפנים</h2>
+          <p>עמודים צבעוניים, ברורים ולא מאיימים, שמזמינים את הילד לעצור רגע, לבחור, לצייר, לדבר ולגלות מה עוזר לו.</p>
+        </div>
+        <div class="sample-grid">
+          <div class="sample-card"><img src="workbook-feelings.jpeg" alt="עמוד איך אני מרגיש היום" /><strong>זיהוי רגשות</strong><p>שפה פשוטה לזיהוי שמחה, פחד, כעס, עצב ועוד.</p></div>
+          <div class="sample-card"><img src="workbook-toolkit.jpeg" alt="עמוד תיק ההישרדות הרגשי שלי" /><strong>כלים לוויסות</strong><p>כפתור סטופ, נשימה, מחשבה טובה, תנועה ושתיית מים.</p></div>
+          <div class="sample-card"><img src="workbook-dragon.jpeg" alt="עמוד דרקון הפחד שלי" /><strong>עבודה עם פחד</strong><p>דרך ציורית שמאפשרת לדבר על פחד בלי להציף.</p></div>
+          <div class="sample-card"><img src="workbook-map.jpeg" alt="עמוד מסלול מוקשים" /><strong>מסע פנימי</strong><p>משחקיות שמחברת בין משימה, בחירה ותחושת מסוגלות.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>מה יש בתוך החוברת?</h2>
+          <p>כלים קצרים וברורים שמזמינים שיחה רגשית בלי להפוך אותה למכבידה.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature"><strong>זיהוי רגשות</strong><p>עוזר לילד לשים שם למה שקורה בפנים.</p></div>
+          <div class="feature"><strong>וויסות כעסים</strong><p>תרגילים שמסייעים לעצור, לנשום ולבחור תגובה.</p></div>
+          <div class="feature"><strong>עבודה עם פחדים</strong><p>דרך עדינה לפגוש פחדים ולחזק תחושת מסוגלות.</p></div>
+          <div class="feature"><strong>ביטחון עצמי</strong><p>משימות ומשפטי כוח שמחזקים קול פנימי חיובי.</p></div>
+          <div class="feature"><strong>נשימות והרגעה</strong><p>כלים פשוטים לרגעים של הצפה או מתח.</p></div>
+          <div class="feature"><strong>דמיון מודרך</strong><p>תרגילים חווייתיים שמדברים בשפה של ילדים.</p></div>
+          <div class="feature"><strong>יומן רגשות</strong><p>מעקב רגשי שמאפשר לראות שינוי לאורך זמן.</p></div>
+          <div class="feature"><strong>ציור, כתיבה ושיח</strong><p>פעילות שמחברת בין משחק, יצירה ועיבוד רגשי.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience" id="fit">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>למי זה מתאים?</h2>
+          <p>החוברת מתאימה לעבודה פרטנית, משפחתית, קבוצתית, כיתתית או טיפולית.</p>
+        </div>
+        <div class="audience-grid">
+          <div class="audience-card"><span class="check">✓</span><div><strong>להורים</strong><br>שרוצים ללוות את הילד בבית בתהליך רגשי נעים וברור.</div></div>
+          <div class="audience-card"><span class="check">✓</span><div><strong>לילדים שמתקשים לדבר רגשות</strong><br>במיוחד סביב פחדים, כעסים, תסכולים או חוסר ביטחון.</div></div>
+          <div class="audience-card"><span class="check">✓</span><div><strong>לאנשי טיפול</strong><br>מטפלות רגשיות, מדריכות הורים, יועצות, קלינאיות ומרפאות בעיסוק.</div></div>
+          <div class="audience-card"><span class="check">✓</span><div><strong>לאנשי חינוך</strong><br>גננות, מורות, משלבות, מורות שילוב ומנחות קבוצות.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="value-band" id="purchase">
+      <div class="wrap">
+        <div>
+          <h2>במקום לחפש בכל פעם פעילות רגשית חדשה, מקבלים קובץ מוכן, מקצועי ומעוצב</h2>
+          <p>שתי חוברות דיגיטליות להדפסה עצמית, לשימוש חוזר בבית, בכיתה או בקליניקה. כלי קטן במחיר נגיש שיכול לפתוח שיחה גדולה.</p>
+        </div>
+        <div class="price-card">
+          <div>מחיר השקה</div>
+          <div class="price">29 <small>ש״ח בלבד</small></div>
+          <ul>
+            <li>חוברת בגרסה לבנים</li>
+            <li>חוברת בגרסה לבנות</li>
+            <li>הדפסה ללא הגבלה</li>
+            <li>מתאים לגילאי 3-11</li>
+          </ul>
+          <a class="btn" href="https://pay.grow.link/OTExNTU~20279424514083fa270c19a587a636e4-MzY1Mzc5OQ">לקבלת החוברת הדיגיטלית עכשיו ב-29 ש״ח</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="wrap trust-box">
+        <div class="logo-panel"><img src="adi-ben-saadon-photo.png" alt="עדי בן סעדון" /></div>
+        <div>
+          <span class="trust-kicker">ניסיון מקצועי שפוגש ילדים בגובה העיניים</span>
+          <h2>מי עומדת מאחורי החוברת?</h2>
+          <p>מאחורי החוברת עומדת עדי בן סעדון, מטפלת רגשית, מדריכת הורים ומומחית בהוראה מותאמת.</p>
+          <p>מתוך עבודה יומיומית עם ילדים, הורים ואנשי חינוך, עדי פיתחה שפה רגשית פשוטה, חווייתית ונגישה. זו לא עוד חוברת עבודה רגילה, אלא כלי שנבנה מתוך מפגש אמיתי עם ילדים שמתקשים להסביר מה הם מרגישים, הורים שרוצים לעזור, ואנשי מקצוע שמחפשים דרך עדינה לפתוח שיחה.</p>
+          <p>השיטה של עדי משלבת כלים מעולמות ה-CBT, NLP, דמיון מודרך, שיח רגשי, משחק, ציור וכתיבה, כדי להפוך כלים טיפוליים לשפה שילדים מבינים ומצליחים להתחבר אליה. דרך עמודי החוברת הילדים לומדים לזהות רגשות, להבין מחשבות, לווסת כעסים ופחדים, ולגלות את הכוחות שכבר קיימים בתוכם.</p>
+          <div class="trust-highlight">האמונה שמובילה את החוברת פשוטה: ילד לא תמיד יודע להסביר במילים מה עובר עליו, אבל כשנותנים לו כלי נכון, דף נכון, שאלה נכונה ומבוגר שמלווה אותו, נפתח פתח לשיח, לחיבור, לביטחון עצמי ולצמיחה.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>מה אומרים על החוברת?</h2>
+          <p>שלוש חוות דעת קצרות שממחישות איך החוברת יכולה לפתוח שיחה רגשית בצורה פשוטה ונגישה.</p>
+        </div>
+        <div class="testimonial-section-inner">
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-meta"><span>אמא לילד בן 7</span><span class="testimonial-time">09:42 ✓✓</span></div>
+            <p>החוברת נתנה לנו דרך נעימה לדבר על רגשות בלי שהילד ירגיש שמתחקרים אותו. פתאום היה לו קל יותר לבחור, לצייר ולהסביר מה עובר עליו.</p>
+            <strong>ממש עזר לפתוח שיחה בבית.</strong>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-meta"><span>מטפלת רגשית</span><span class="testimonial-time">12:18 ✓✓</span></div>
+            <p>כמטפלת, אהבתי שהחוברת משלבת משחק, שיח וכלים מעשיים. זה מאפשר להתחיל עבודה רגשית בצורה עדינה, מסודרת ולא מאיימת.</p>
+            <strong>כלי נגיש ומקצועי לקליניקה.</strong>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-meta"><span>מורה בבית ספר יסודי</span><span class="testimonial-time">16:05 ✓✓</span></div>
+            <p>השתמשתי בכמה עמודים בקבוצה קטנה בכיתה, והילדים התחברו מהר. השפה ברורה, הציורים מזמינים, והפעילות יוצרת שיח אמיתי.</p>
+            <strong>הילדים ממש שיתפו פעולה.</strong>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>שאלות נפוצות</h2>
+          <p>כל מה שחשוב לדעת לפני שמתחילים.</p>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item"><h3>האם החוברת מתאימה גם לילדים שלא יודעים לקרוא?</h3><p>כן. בגילאים צעירים ההורה או איש המקצוע מקריא ומלווה את הילד.</p></div>
+          <div class="faq-item"><h3>האם אפשר להדפיס כמה פעמים?</h3><p>כן. אין הגבלה על כמות ההדפסות לשימוש אישי או מקצועי.</p></div>
+          <div class="faq-item"><h3>האם זה מתאים לאנשי טיפול וחינוך?</h3><p>כן. החוברת מתאימה לעבודה פרטנית, קבוצתית, כיתתית או טיפולית.</p></div>
+          <div class="faq-item"><h3>האם מקבלים גם גרסה לבנים וגם גרסה לבנות?</h3><p>כן. הקובץ הדיגיטלי כולל את שתי הגרסאות.</p></div>
+          <div class="faq-item"><h3>האם החוברת מחליפה טיפול רגשי?</h3><p>לא. החוברת היא כלי לליווי, שיח וחיזוק רגשי. במידת הצורך מומלץ לפנות לאיש מקצוע.</p></div>
+          <div class="faq-item"><h3>לאיזה גילאים היא מיועדת?</h3><p>לילדי גן ובית ספר יסודי, בערך גילאי 3-11, עם התאמת הליווי לפי גיל הילד.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <blockquote>מאחורי כל כעס יש ילד שמנסה להסביר משהו. מאחורי כל פחד יש ילד שצריך יד. ומאחורי כל "אני לא יכול" מסתתר כוח שמחכה להתגלות.</blockquote>
+        <a class="btn" href="https://pay.grow.link/OTExNTU~20279424514083fa270c19a587a636e4-MzY1Mzc5OQ">לקבלת החוברת הדיגיטלית עכשיו ב-29 ש״ח</a>
+      </div>
+    </section>
+
+    <section class="legal" id="privacy">
+      <div class="wrap legal-grid">
+        <div class="legal-card">
+          <h2>מדיניות פרטיות</h2>
+          <p><strong>תאריך עדכון אחרון: 6 ביולי 2026</strong></p>
+          <p>הפרטים שנמסרים לצורך רכישה, יצירת קשר או קבלת החוברת משמשים למתן השירות בלבד: טיפול בפנייה, שליחת הקובץ הדיגיטלי, מענה לשאלות ועדכונים רלוונטיים במידת הצורך.</p>
+          <ul>
+            <li>לא ייעשה שימוש בפרטים למטרה שאינה קשורה לשירות ללא הסכמה.</li>
+            <li>הפרטים לא יימכרו או יועברו לגורם חיצוני, למעט צורך תפעולי ישיר כמו סליקה או שליחת קבצים.</li>
+            <li>ניתן לפנות בכל עת בבקשה לעדכון או מחיקת פרטים בטלפון <a href="tel:0509089903">050-9089903</a>.</li>
+          </ul>
+        </div>
+        <div class="legal-card" id="accessibility">
+          <h2>הצהרת נגישות</h2>
+          <p><strong>תאריך עדכון אחרון: 6 ביולי 2026</strong></p>
+          <p>נעשה מאמץ שהדף יהיה ברור, קריא ונוח לשימוש, כולל מבנה כותרות מסודר, צבעים בעלי ניגודיות טובה, טקסטים חלופיים לתמונות וכפתור נגישות מרחף.</p>
+          <ul>
+            <li>כפתור הנגישות מאפשר הגדלת טקסט, ניגודיות גבוהה והדגשת קישורים.</li>
+            <li>אם נתקלת בקושי בגלישה או בקריאת התוכן, ניתן לפנות לעדי בן סעדון לקבלת סיוע והתאמה בטלפון <a href="tel:0509089903">050-9089903</a>.</li>
+            <li>הדף ממשיך להשתפר בהתאם לצרכים ולמשוב של המשתמשים.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© מרכז עדי · המסע אל הממלכה הפנימית שלי · חוברת עבודה רגשית דיגיטלית לילדים</div>
+      <div class="footer-links">
+        <a href="#privacy">מדיניות פרטיות</a>
+        <a href="#accessibility">הצהרת נגישות</a>
+      </div>
+    </div>
+  </footer>
+  <div class="accessibility-widget" aria-label="כלי נגישות">
+    <div class="accessibility-panel" id="accessibilityPanel" aria-hidden="true">
+      <h2>אפשרויות נגישות</h2>
+      <button type="button" data-access-action="font">הגדלת טקסט</button>
+      <button type="button" data-access-action="contrast">ניגודיות גבוהה</button>
+      <button type="button" data-access-action="links">הדגשת קישורים</button>
+      <button type="button" data-access-action="reset">איפוס הגדרות</button>
+    </div>
+    <button class="accessibility-toggle" type="button" aria-controls="accessibilityPanel" aria-expanded="false" aria-label="פתיחת תפריט נגישות">נ</button>
+  </div>
+  <script>
+    const revealItems = document.querySelectorAll(
+      '.section-title, .tile, .journey-box, .sample-card, .feature, .audience-card, .price-card, .trust-box, .testimonial-card, .faq-item, .legal-card, .closing blockquote'
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add('reveal');
+      item.style.transitionDelay = `${Math.min(index % 6, 5) * 70}ms`;
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    const accessibilityToggle = document.querySelector('.accessibility-toggle');
+    const accessibilityPanel = document.querySelector('#accessibilityPanel');
+    const accessibilityButtons = document.querySelectorAll('[data-access-action]');
+    let fontStep = 0;
+
+    accessibilityToggle.addEventListener('click', () => {
+      const isOpen = accessibilityPanel.classList.toggle('is-open');
+      accessibilityPanel.setAttribute('aria-hidden', String(!isOpen));
+      accessibilityToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    accessibilityButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.accessAction;
+
+        if (action === 'font') {
+          document.body.classList.remove('access-font-lg', 'access-font-xl');
+          fontStep = (fontStep + 1) % 3;
+          if (fontStep === 1) document.body.classList.add('access-font-lg');
+          if (fontStep === 2) document.body.classList.add('access-font-xl');
+        }
+
+        if (action === 'contrast') {
+          document.body.classList.toggle('access-contrast');
+        }
+
+        if (action === 'links') {
+          document.body.classList.toggle('access-links');
+        }
+
+        if (action === 'reset') {
+          fontStep = 0;
+          document.body.classList.remove('access-font-lg', 'access-font-xl', 'access-contrast', 'access-links');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
